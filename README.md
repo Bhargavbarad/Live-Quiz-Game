@@ -20,8 +20,7 @@ A real-time multiplayer live quiz application built with **MongoDB, Express, Rea
   - **Single-Answer Idempotency:** Each `(roomCode, questionIndex, playerId)` can be submitted at most once, enforced both in memory and via a unique compound index in MongoDB (`Submission` schema).
   - **No Early Answer Leakage:** `correctOptionIndex` and mid-round score updates are never sent while a question is active; they are revealed only when the round closes.
   - **Speed-Based Scoring & Deterministic Tie-Breaking:** Correct answers earn `500` base points + up to `500` speed bonus (`500–1000` pts). Ties on total score break by correct count, then fastest cumulative response time.
-  - **Reconnect Recovery:** Persistent `sessionToken` (`localStorage`) lets players (and hosts) refresh or reconnect mid-question or between rounds and immediately restore score, streak, rank, active timer, and locked submission status.
-  - **Zero-Friction Persistence:** Uses Mongoose (`QuizRoom` & `Submission` models) when `MONGO_URI` is available, and automatically falls back to an in-memory store if MongoDB is not running locally.
+    - **Zero-Friction Persistence:** Uses Mongoose (`QuizRoom` & `Submission` models) when `MONGO_URI` is available, and automatically falls back to an in-memory store if MongoDB is not running locally.
 
 ---
 
